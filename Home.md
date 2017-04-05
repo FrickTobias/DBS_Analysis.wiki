@@ -6,9 +6,9 @@
 
 What has been done before creation of logbook
 * Added the hard-coded sequences under ChIB setting type for importing.
-- To be compatible with direction_identifier(), it imports H1 and H4 in the ChIB setup as H1 and H2. Also imports all the handle sequences for ChIB-analysis as real_H1, real_H2, real_H3, real_H4 to make scripts less confusing.
+   - To be compatible with direction_identifier(), it imports H1 and H4 in the ChIB setup as H1 and H2. Also imports all the handle sequences for ChIB-analysis as real_H1, real_H2, real_H3, real_H4 to make scripts less confusing.
 * Integrated ChIB setting in analysisfolder/settings (added ".type" feature ChIB)
-- Works for running ChIB data under settings type='ChIB', finds the target H1/H2 (real_H1/real_H4
+   - Works for running ChIB data under settings type='ChIB', finds the target H1/H2 (real_H1/real_H4
 * Integrated check in foreachread function
 ```
 if read.settings.type = 'ChIB':
