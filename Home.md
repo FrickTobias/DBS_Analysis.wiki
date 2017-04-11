@@ -31,7 +31,7 @@ I have imported missmatchesAllowed in the same way and real_H2/real_H3 in the sa
 
 ### Captain's log, stardate 170405: Barcode reader
 
-- Putting the previous problems on ice, discussed them with Erik and solved most of them (it was a minor syntax error quickly fixed, visible in updated GitHub now -
+- Putting the previous problems on ice, discussed them with Erik and solved most of them (it was a minor syntax error quickly fixed, visible in updated GitHub now
 
 I've written the barcode reader and also modified it from taking one x-file, one y-file and one z-file for barcodes. Now it instead takes one file and classifies them accordingly. **NB:** Due to how dictionaries are created and to the nature of the assignment I've assumed that the barcodes are grouped according to their 'major key', aka the X, Y and Z. When the dictionary creator function (read_ChIB_barcode_dict()) encounters a new major key it creates that major key and so, empties any prior entries in that category.
 ```
