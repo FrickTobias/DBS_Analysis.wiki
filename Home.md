@@ -22,11 +22,11 @@ else:
 This since the ChIB won't need to seed DBS:s and should have already classified reads within teh xyz_barcode_identifier() when its working properly. Right now trying to get a working syntax for matchSequence() in the xyz_barc_identifier(). Currently running like:
 ```
 sys.stderr.write(self.matchSequence(self.r1Seq,handle_sequence,missmatchesAllowed,startOfRead=True,breakAtFirstMatch=True)+'\n')               
-´´´ 
+```
 Where handle_sequence is from a for-loop over the handles (real_H2, realH3 so far). Does not work, when running I get ** concatenate needs list, not str **. This syntax is (almost directly taken from direction_identifier().
 ```
 self.h1 = self.matchSequence(self.r1Seq,H1,missmatchesAllowed,startOfRead=True,breakAtFirstMatch=True)
-´´´
+```
 I have imported missmatchesAllowed in the same way and real_H2/real_H3 in the same way H1 is imported.
 
 ### Captain's log, stardate 170405: Barcode reader
@@ -47,8 +47,8 @@ Also successfully implemented settings for providing file name in settings so it
 **Wrong way to do it**
 ```
 dbs_change_settings ./repeat_baseline/ ChIB_barcode_file = '~/ChIB/bc_list.fa'
-´´´
+```
 **Right way to do it**
 ```
 dbs_change_settings ./repeat_baseline/ ChIB_barcode_file='~/ChIB/bc_list.fa'
-´´´
+```
