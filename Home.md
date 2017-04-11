@@ -41,7 +41,7 @@ Y.##
 NNNNNNNNNNNN
 Y.##
 NNNNNNNNNNNN
-´´´
+```
 Also successfully implemented settings for providing file name in settings so it works with the dbs_change_settings command. Had some minor problems at first before remembering you can't write with blank spaces in between the word when changing the barcode file path.
 
 **Wrong way to do it**
