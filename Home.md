@@ -2,7 +2,7 @@
 
 ## Week 14
 
-### Captain's log, stardate 170305: Setting up logbook
+### Captain's log, stardate 170405: Setting up logbook
 
 What has been done before creation of logbook
 * Added the hard-coded sequences under ChIB setting type for importing.
@@ -28,3 +28,27 @@ Where handle_sequence is from a for-loop over the handles (real_H2, realH3 so fa
 self.h1 = self.matchSequence(self.r1Seq,H1,missmatchesAllowed,startOfRead=True,breakAtFirstMatch=True)
 ´´´
 I have imported missmatchesAllowed in the same way and real_H2/real_H3 in the same way H1 is imported.
+
+### Captain's log, stardate 170405: Barcode reader
+
+I've written the barcode reader and also modified it from taking one x-file, one y-file and one z-file for barcodes. Now it instead takes one file and classifies them accordingly. **NB:** Due to how dictionaries are created and to the nature of the assignment I've assumed that the barcodes are grouped according to their 'major key', aka the X, Y and Z. When the dictionary creator function (read_ChIB_barcode_dict()) encounters a new major key it creates that major key and so, empties any prior entries in that category.
+```
+X.##
+NNNNNNNNNNNN
+X.##
+NNNNNNNNNNNN
+Y.##
+NNNNNNNNNNNN
+Y.##
+NNNNNNNNNNNN
+´´´
+Also successfully implemented settings for providing file name in settings so it works with the dbs_change_settings command. Had some minor problems at first before remembering you can't write with blank spaces in between the word when changing the barcode file path.
+
+**Wrong way to do it**
+```
+dbs_change_settings ./repeat_baseline/ ChIB_barcode_file = '~/ChIB/bc_list.fa'
+´´´
+**Right way to do it**
+```
+dbs_change_settings ./repeat_baseline/ ChIB_barcode_file='~/ChIB/bc_list.fa'
+´´´
