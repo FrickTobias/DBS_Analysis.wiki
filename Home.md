@@ -63,7 +63,6 @@ dbs_change_settings ./repeat_baseline/ ChIB_barcode_file='~/ChIB/bc_list.fa'
 Solved reading problem (with Eriks help) by not providing the path as a string but rather a path (meaning the change settings command reads it as an absolute path and provides it into the settings as the actual path (/usr/tobiasfrick/...) instead of ~.
 
 ```
-
 dbs_change_settings ./repeat_baseline/ ChIB_barcode_file=~/ChIB/bc_list.fa
 ```
 Also had to change the reading row in software to take the self.analysisfolder.ChIB_file_name as a string. Had some minor problem with xyz bc ID:s being in DOS newline format meaning I had to convert them with bash. Wrote a non-GitHub script for conserving fasta file format after using conversion command.
