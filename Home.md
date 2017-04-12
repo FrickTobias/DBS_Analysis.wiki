@@ -65,7 +65,7 @@ Solved reading problem (with Eriks help) by not providing the path as a string b
 ```
 dbs_change_settings ./repeat_baseline/ ChIB_barcode_file=~/ChIB/bc_list.fa
 ```
-Also had to change the reading row in software to take the self.analysisfolder.ChIB_file_name as a string. Had some minor problem with xyz bc ID:s being in DOS newline format meaning I had to convert them with bash. Wrote a non-GitHub script for conserving fasta file format after using conversion command.
+Also had to change the reading row in software to take the self.analysisfolder.ChIB_file_name as a string. Had some minor problem with xyz bc ID:s being in DOS newline format meaning I had to convert them with bash. Wrote a non-GitHub script for conserving fasta file format after using conversion command (separate_>_from_fasta.py isch).
 ```
 tr -d '\015' <DOS-file >UNIX-file
 ```
