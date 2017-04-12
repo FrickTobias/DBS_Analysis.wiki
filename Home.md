@@ -72,4 +72,4 @@ tr -d '\015' <DOS-file >UNIX-file
 ```
 Now I have to build main function. Right now at the point of successfully using matchSequence for r1seq and real_h1 and real_h2 if self.h1 exists (which is created previously, in identifyDirection. 
 
-** Next time: Make a test file with h1, h2, h3, h4 and xyz in between. Right now only h1-NNN-h2-NNNN-h3. 
+** Next time:** Make a test file with h1, h2, h3, h4 and xyz in between. Right now only h1-NNN-h2-NNNN-h3. 
