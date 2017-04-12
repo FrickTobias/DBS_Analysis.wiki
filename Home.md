@@ -29,7 +29,9 @@ self.h1 = self.matchSequence(self.r1Seq,H1,missmatchesAllowed,startOfRead=True,b
 ```
 I have imported missmatchesAllowed in the same way and real_H2/real_H3 in the same way H1 is imported.
 
-### Captain's log, stardate 170405: Barcode reader
+## Week 15
+
+### Captain's log, stardate 170411: Barcode reader
 
 - Putting the previous problems on ice, discussed them with Erik and solved most of them (it was a minor syntax error quickly fixed, visible in updated GitHub now).
 
@@ -55,3 +57,19 @@ dbs_change_settings ./repeat_baseline/ ChIB_barcode_file = '~/ChIB/bc_list.fa'
 dbs_change_settings ./repeat_baseline/ ChIB_barcode_file='~/ChIB/bc_list.fa'
 ```
 **Current problem:** When my barcode dict function runs, it says it cannot find the file specified in settings. The path checks out so I'm suspecting something fishy with reading files when running multiprocessing. 
+
+### Captain's log, stardate 170412: Finished and incorporated barcode reader. 
+
+Solved reading problem (with Eriks help) by not providing the path as a string but rather a path (meaning the change settings command reads it as an absolute path and provides it into the settings as the actual path (/usr/tobiasfrick/...) instead of ~.
+
+```
+
+dbs_change_settings ./repeat_baseline/ ChIB_barcode_file=~/ChIB/bc_list.fa
+```
+Also had to change the reading row in software to take the self.analysisfolder.ChIB_file_name as a string. Had some minor problem with xyz bc ID:s being in DOS newline format meaning I had to convert them with bash. Wrote a non-GitHub script for conserving fasta file format after using conversion command.
+```
+tr -d '\015' <DOS-file >UNIX-file
+```
+Now I have to build main function. Right now at the point of successfully using matchSequence for r1seq and real_h1 and real_h2 if self.h1 exists (which is created previously, in identifyDirection. 
+
+** Next time: Make a test file with h1, h2, h3, h4 and xyz in between. Right now only h1-NNN-h2-NNNN-h3. 
