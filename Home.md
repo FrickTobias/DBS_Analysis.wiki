@@ -4,7 +4,7 @@
 
 ### Captain's log, stardate 170418: first real working version.
 
-Made testfiles according the real structure and also added some data testing properties. Currently running like
+Made test files according the real structure and also added some data testing properties. Currently running like
 ```
 @first_1000_reads
 PERFECT_MATCH
@@ -54,7 +54,7 @@ CGCTATCATAACGGCCATCTGACTGACTGACTGGCAGACATTGAGGAACCGTTCTCTACACCGTTCAACCGTGCAATATC
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ```
 
-**Current problem:** now ChIB setting is working for test files but having problem with real data. When running debug (which also is updated to actually run without parallel processes now) I get ValueError for hamming distance function, my guess is the positional data is outside the length of r1Seq (which is the only sequence looked at right now, not sure how to look in r1Seq right now.
+**Current problem:** now ChIB setting is working for test files but having problem with real data. When running debug (which also is updated to actually run without parallel processes now) I get ValueError for hamming distance function. My guess is the positional data is outside the length of r1Seq (which is the only sequence looked at right now, not sure how to look in r1Seq right now).
 
 ## Week 15
 
