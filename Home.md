@@ -1,4 +1,4 @@
-# DBS Anlaysis - Frick's fork logbook
+# DBS Anlaysis - ChIB xyz barcode function diary
 
 ## Week 16
 
