@@ -53,6 +53,9 @@ CGCTATCATAACGGCCATCTGACTGACTGACTGGCAGACATTGAGGAACCGTTCTCTACACCGTTCAACCGTGCAATATC
 +
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ```
+
+**Current problem:**now ChIB setting is working for test files but having problem with real data. When running debug (which also is updated to actually run without parallel processes now) I get ValueError for hamming distance function, my guess is the positional data is outside the length of r1Seq (which is the only sequence looked at right now, not sure how to look in r1Seq right now.
+
 ## Week 15
 
 ### Captain's log, stardate 170412: Finished and incorporated barcode reader. 
