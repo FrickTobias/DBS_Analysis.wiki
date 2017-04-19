@@ -2,6 +2,33 @@
 
 ## Week 16
 
+### Captain's log, stardate 170419: Running on real data
+
+Added more entries for my test files. Not a hundred percent they followed this but I think they did.
+```
+@fifth_1000_reads
+ONE_MISSMATCH_IN_BC
++
+QUALITY
+
+@sixth_1000_reads
+BC_Z_AND_H4_MISSING
++
+QUALITY
+```
+
+Fixed r2Seq problem by looping over both read sequences and adding try-except for hamming-loop.
+
+To cluster the reads their ID:s are saved to self.clusterId which (hopefully) will work with downstream analysis without glitches.
+
+Ran on original data, got a lot of small fractions which were missing only one or two barcodes(all combinations: X, Y, Z, XY, ZY, XZ, and XYZ), turned out to be because I forgot to change maxHandleMissMatches to 1 (default=0) which is used as the cutoff value for the ChIB barcodes as well, should probably implement a separate option for ChIB. Or a function which sets defaults to something else when changing to ChIB.
+
+When changing to 1 allowed missmatch I got 0.22 reads missing real_h4, 0.01 missing real_h4 and Z and 0.01 missing real_h4, Z and Y. All of those made sense. More worryingly, I got 0.4 that were missing Y and Z or only Z without missing any handles. Therefore I also ran a separate run for maxHandleMissmatches=2 to see if it is a stringency issue (and hoping it's not deletions/insertions).
+
+This reduced the amounts to 0.37 missing Z and 0.27 missing both Y and Z so I think its only a stringency matter. However, it's weird it seemingly is an accumulating fault when handles have been identified (for the intact_handle reads, no X-bc were missing, 0.27% Y were absent and 0.37+0.27=0.64% of Z-barcodes was not found). Concluded this is a biological issue so I won't look for any errors in the code for it. 
+
+Also noticed if real_h1 is found, real_h2 and real_h3 is always found whilst the reads where real_h1 is found and real_h4 is not adds up to a total percentage of 0.22 (XYZ found) + 0.01 + 0.01 where the last two parts are where barcodes have not been found. Assumed this also is a biological issue. 
+
 ### Captain's log, stardate 170418: first real working version.
 
 Made test files according the real structure and also added some data testing properties. Currently running like
@@ -22,7 +49,7 @@ SOME_OF_HANDLES/BARCODES_PRESENT
 QUALITY
 
 @fourth_1000_reads
-ONE_MISSMATCH
+ONE_MISSMATCH_IN_H4_OR_H1
 +
 QUALITY
 ```
