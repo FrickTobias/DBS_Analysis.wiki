@@ -1,4 +1,4 @@
-# DBS Anlaysis - ChIB xyz barcode function diary
+# DBS Anlaysis - ChIB xyz barcode system diary
 
 ## Week 16
 
