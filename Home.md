@@ -2,6 +2,17 @@
 
 ## Week 16
 
+
+### Captain's log, stardate 170420, supplemental: Error handling
+
+Wrote some rudimentary error handling, mainly for the barcode reader. Predicting users will forget to set ChIB_barcode_file, so if it has not been set it tells the user and aborts the run. Furthermore it also checks if it is a file and exits if it is not.
+
+Also took some first steps in writing code for general major keys in barcode dictionary (not 'X', 'Y' and 'Z' hard coded as keys for barcode dictionary usage). Fixed add_stats and some parts of main function for xyz ID identification. Last thing to fix before done is to fix position list, which will require setting defining order and names of major keys. However, default could be XYZ making for a more dynamic version of the current script. This would also mean case sensitivity could be removed if wanted.
+
+Temporarily added error handling checking if dictionary major keys looks like ['Z','X','Z'] since script is positions list is dependent on that particular order. Planning to remove when script is not dependent on major key order and ID:s.
+
+Havn't been able to continue with downstream analysis of real data due to problems with downloading correct indexing files (Network Error). 
+
 ### Captain's log, stardate 170420: Running on real data part II
 
 Had problem with downstream analysis, with picard tools first. Looked in historyarcivegrep and found the commands:
