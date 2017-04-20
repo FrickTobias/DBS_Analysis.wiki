@@ -2,6 +2,25 @@
 
 ## Week 16
 
+### Captain's log, stardate 170420: Running on real data part II
+
+Had problem with downstream analysis, with picard tools first. Looked in historyarcivegrep and found the commands:
+
+```
+curl --insecure -L "https://sourceforge.net/projects/picard/files/picard-tools/1.114/picard-tools-1.114.zip/download" -o picard-tools-1.114.zip
+unzip -q picard-tools-1.114.zip
+rm picard-tools-1.114.zip 
+ls -lh picard-tools-1.114/
+dbs_change_settings undetermined/ picardPath=~/ChIB/picard-tools-1.114/
+```
+which I ran again and solved the problem.
+
+After that I got error message again, some kind of groupdict and NoneType value at row 123 in dbs_insert_mapper. According to Erik this was an error message telling there is something wrong with the structure in the bowtie2 logfile (isch, might have been some other file). 
+
+This was since I downloaded the reference genome as a fasta file and not a bowtie2 index file, so I turned to Illumina support's genome page (link below). Here I could download a ~14 Gb file (hg38) which apparently should contain all sorts of indexing files, including bowtie2 indexing files.
+
+https://support.illumina.com/sequencing/sequencing_software/igenome.html
+
 ### Captain's log, stardate 170419: Running on real data
 
 Added more entries for my test files. Not a hundred percent they followed this but I think they did.
