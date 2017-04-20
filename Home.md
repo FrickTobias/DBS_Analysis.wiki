@@ -3,7 +3,7 @@
 ## Week 16
 
 
-### Captain's log, stardate 170420, supplemental: Error handling
+### Captain's log, supplemental: Error handling
 
 Wrote some rudimentary error handling, mainly for the barcode reader. Predicting users will forget to set ChIB_barcode_file, so if it has not been set it tells the user and aborts the run. Furthermore it also checks if it is a file and exits if it is not.
 
