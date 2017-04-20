@@ -13,7 +13,7 @@ rm picard-tools-1.114.zip
 ls -lh picard-tools-1.114/
 dbs_change_settings undetermined/ picardPath=~/ChIB/picard-tools-1.114/
 ```
-which I ran again and solved the problem.
+which I ran again to solve the problem.
 
 After that I got error message again, some kind of groupdict and NoneType value at row 123 in dbs_insert_mapper. According to Erik this was an error message telling there is something wrong with the structure in the bowtie2 logfile (isch, might have been some other file). 
 
